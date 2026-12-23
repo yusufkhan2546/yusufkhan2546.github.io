@@ -7662,6 +7662,7 @@ const ROUTES = [
   { id: "experience", label: "Experience" },
   { id: "gigs", label: "Services" },
   { id: "demos", label: "Demos" },
+  { id: "book", label: "Book", href: "/book/" },
   { id: "contact", label: "Contact" }
 ];
 function useHashRoute() {
@@ -7812,8 +7813,9 @@ function Nav({ route, go }) {
     "a",
     {
       key: r.id,
-      href: `#${r.id}`,
+      href: r.href || `#${r.id}`,
       onClick: (e) => {
+        if (r.href) return;
         e.preventDefault();
         navigate(r.id);
       },
@@ -7838,9 +7840,10 @@ function Nav({ route, go }) {
     "a",
     {
       key: r.id,
-      href: `#${r.id}`,
+      href: r.href || `#${r.id}`,
       className: "drawer-link" + (route === r.id ? " active" : ""),
       onClick: (e) => {
+        if (r.href) return;
         e.preventDefault();
         navigate(r.id);
       }
@@ -7856,8 +7859,9 @@ function Footer({ go }) {
     "a",
     {
       className: "hoverable",
-      href: `#${r.id}`,
+      href: r.href || `#${r.id}`,
       onClick: (e) => {
+        if (r.href) return;
         e.preventDefault();
         go(r.id);
       },

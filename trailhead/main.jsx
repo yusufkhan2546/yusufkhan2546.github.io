@@ -8,6 +8,7 @@ const ROUTES = [
   { id: "experience", label: "Experience" },
   { id: "gigs", label: "Services" },
   { id: "demos", label: "Demos" },
+  { id: "book", label: "Book", href: "/book/" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -182,8 +183,8 @@ function Nav({ route, go }) {
           <div className="nav-links">
             {ROUTES.map(r => (
               <a key={r.id}
-                 href={`#${r.id}`}
-                 onClick={(e)=>{ e.preventDefault(); navigate(r.id); }}
+                 href={r.href || `#${r.id}`}
+                 onClick={(e)=>{ if (r.href) return; e.preventDefault(); navigate(r.id); }}
                  className={"nav-link hoverable " + (route===r.id ? "active":"")}>
                 {r.label}
               </a>
@@ -229,9 +230,9 @@ function Nav({ route, go }) {
 
           {ROUTES.map(r => (
             <a key={r.id}
-               href={`#${r.id}`}
+               href={r.href || `#${r.id}`}
                className={"drawer-link" + (route===r.id ? " active" : "")}
-               onClick={(e)=>{ e.preventDefault(); navigate(r.id); }}>
+               onClick={(e)=>{ if (r.href) return; e.preventDefault(); navigate(r.id); }}>
               {r.label}
             </a>
           ))}
@@ -273,7 +274,7 @@ function Footer({ go }) {
           <div style={{ textTransform: "uppercase", letterSpacing: ".14em", fontSize: 11, color: "var(--ink-2)", fontWeight: 700, marginBottom: 12 }}>Sitemap</div>
           {ROUTES.map(r => (
             <div key={r.id} style={{ marginBottom: 8 }}>
-              <a className="hoverable" href={`#${r.id}`} onClick={(e)=>{e.preventDefault(); go(r.id);}}
+              <a className="hoverable" href={r.href || `#${r.id}`} onClick={(e)=>{if (r.href) return; e.preventDefault(); go(r.id);}}
                  style={{ color: "var(--ink-2)", fontSize: 14, fontWeight: 500 }}>{r.label}</a>
             </div>
           ))}

@@ -552,6 +552,10 @@
     }
 
     /* Nav links capsule */
+    @media (min-width: 901px) and (max-width: 1240px) {
+      .nav-links, .nav-cta-group { display: none !important; }
+      .nav-hamburger { display: flex !important; }
+    }
     .nav-links {
       display: flex;
       align-items: center;
@@ -563,7 +567,7 @@
     }
 
     .nav-link {
-      padding: 7px 15px;
+      padding: 7px 9px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
@@ -1729,6 +1733,7 @@
         <a href="#experience">Experience</a> | 
         <a href="#gigs">Services</a> | 
         <a href="#demos">Demos &amp; Articles</a> | 
+        <a href="/book/">Book</a> |
         <a href="#contact">Contact</a>
       </nav>
     </header>
@@ -1845,7 +1850,7 @@
   <!-- Salesforce portfolio data — generated at build time by sf-fetch.js -->
   <script src="sf-data.js"></script>
   <!-- Pre-compiled bundle — no runtime JSX transpilation -->
-  <script src="bundle.js?v=clean-cosmic-v13"></script>
+  <script src="bundle.js?v=clean-cosmic-v14"></script>
 
 </body>
 
