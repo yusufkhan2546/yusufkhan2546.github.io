@@ -382,6 +382,7 @@ const drop = e => {
 addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
 book.addEventListener('dragstart', e => e.preventDefault());
 addEventListener('keydown', e => {
+  if (scrollMode && e.key !== 'Escape') return;
   if (e.target.closest && e.target.closest('input,#toc')) { if (e.key === 'Escape') closeToc(); return; }
   if (e.key === 'Escape') { closeToc(); closeZoom(); return; }
   if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -457,6 +458,8 @@ $('b-full').onclick = () => { try { (document.fullscreenElement ? document.exitF
 let rsTimer = 0, lastW = 0, lastH = 0;
 const sizeWatch = new ResizeObserver(() => {
   const r = stage.getBoundingClientRect();
+  if (scrollMode) return;
+  if (compact.matches && ready) { scrollMode = true; sizeWatch.disconnect(); if (anim) finishNow(); const pos = where(); if (pos) store.mobile = {section:pos.sec, fraction:pos.b0 / Math.max(1,sections[pos.sec].blocks?.length || 1)}; startFlow(); return; }
   if (!sections.length || (Math.abs(r.width - lastW) < 2 && Math.abs(r.height - lastH) < 2)) return;
   lastW = r.width; lastH = r.height;
   clearTimeout(rsTimer); rsTimer = setTimeout(() => typeset(ready ? where() : null), 220);
@@ -480,8 +483,123 @@ function paperSound() {                   // a short brushed-noise swish, only i
 }
 
 /* ================= start ================= */
+// On small screens let the browser wrap and scroll one chapter at a time.
+function startFlow() {
+  root.classList.add('flow');
+  const article = el('article', 'pc');
+  article.tabIndex = -1;
+  stage.replaceChildren(article);
+  const list = $('toc-list');
+  const progress = el('progress');
+  progress.max = 100;
+  progress.setAttribute('aria-label', 'Chapter progress');
+  scrub.replaceWith(progress);
+  const previous = $('b-prev'), following = $('b-next');
+  previous.setAttribute('aria-label','Previous section');
+  following.setAttribute('aria-label','Next section');
+  let current = 0, timer;
+  let font = clamp(Number(store.mobileSize) || 18, 16, 26);
+  function setFont(n) {
+    font = clamp(n,16,26);
+    root.style.setProperty('--fs', font + 'px');
+    $('b-smaller').disabled = font === 16;
+    $('b-larger').disabled = font === 26;
+  }
+  function fraction() {
+    const range = stage.scrollHeight - stage.clientHeight;
+    return range > 0 ? clamp(stage.scrollTop / range, 0, 1) : 0;
+  }
+  function remember() {
+    store.mobile = {section:current, fraction:fraction()};
+    store.mobileSize = font;
+    save();
+  }
+  function update() {
+    const pct = Math.round(fraction()*100);
+    progress.value = pct;
+    label.textContent = current ? secName(sections[current]) + ' · ' + pct + '%' : 'Front cover';
+    clearTimeout(timer);
+    timer = setTimeout(remember, 200);
+  }
+  function resizeText(d) {
+    const pos = fraction();
+    setFont(font+d);
+    stage.scrollTop = pos*(stage.scrollHeight-stage.clientHeight);
+    update();
+  }
+  function jumpButton(i, title) {
+    const b = el('button','jump');
+    b.dataset.go = i;
+    b.textContent = title;
+    return b;
+  }
+  function show(i, pos=0) {
+    if (!sections[i]) return;
+    current = i;
+    const s = sections[i];
+    article.replaceChildren();
+    if (!i) {
+      const cover = jumpButton(1,'Start reading →');
+      const img = el('img');
+      img.src = 'cover-front.jpg';
+      img.alt = 'Salesforce Beyond Code by Yusuf Khan';
+      cover.prepend(img);
+      article.append(cover);
+    } else {
+      const title = el('h1');
+      title.textContent = s.title;
+      if (s.kind === 'chapter') {
+        const part = el('small');
+        part.textContent = 'Part ' + s.part + ' · Chapter ' + s.n;
+        article.append(part);
+      }
+      article.append(title);
+      if (s.kind === 'toc') {
+        sections.forEach((item,j) => {
+          if (j>i) article.append(jumpButton(j,(item.n ? item.n + '. ' : '') + item.title));
+        });
+      } else {
+        for (const block of s.blocks) article.append(blockEl(block));
+        if (sections[i+1]) article.append(jumpButton(i+1,'Next · '+sections[i+1].title+' →'));
+      }
+    }
+    previous.disabled = i===0;
+    following.disabled = i===sections.length-1;
+    for (const b of list.querySelectorAll('button')) b.setAttribute('aria-current',String(+b.dataset.go===i));
+    article.focus({preventScroll:true});
+    stage.scrollTop = pos*(stage.scrollHeight-stage.clientHeight);
+    update();
+  }
+  setFont(font);
+  secStart = sections.map((_,i)=>i);
+  buildToc();
+  list.querySelectorAll('b').forEach(b=>b.remove());
+  list.prepend(jumpButton(0,'Front cover'));
+  list.onclick = e => {
+    const b = e.target.closest('button');
+    if (b) { closeToc(); show(+b.dataset.go); }
+  };
+  article.onclick = e => {
+    const b = e.target.closest('[data-go]');
+    if (b) show(+b.dataset.go);
+    const fig = e.target.closest('figure');
+    if (fig) openZoom(fig);
+  };
+  previous.onclick = () => show(current-1);
+  following.onclick = () => show(current+1);
+  $('b-smaller').onclick = () => resizeText(-2);
+  $('b-larger').onclick = () => resizeText(2);
+  stage.addEventListener('scroll',update,{passive:true});
+  addEventListener('pagehide',remember);
+  new ResizeObserver(update).observe(stage);
+  const saved = store.mobile;
+  show(saved && sections[saved.section] ? saved.section : 0, saved?.fraction || 0);
+}
+
+const compact = matchMedia('(max-width: 820px), (max-height: 540px)');
+let scrollMode = compact.matches || new URLSearchParams(location.search).get('view') === 'scroll';
 async function load() {
-  size(); renderCoverOnly();
+  if (!scrollMode) { size(); renderCoverOnly(); }
   try {
     const res = await fetch('book.json');
     if (!res.ok) throw new Error(res.status);
@@ -489,6 +607,7 @@ async function load() {
     for (;;) { const { done, value } = await reader.read(); if (done) break; chunks.push(value); got += value.length; hint.textContent = `Loading the manuscript… ${Math.round(got / 1024)} KB`; }
     sections = JSON.parse(await new Blob(chunks).text());
   } catch (e) { hint.textContent = 'The manuscript could not be loaded. Reload the page to try again.'; return; }
+  if (scrollMode) { await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 900))]); return startFlow(); }
   const r = stage.getBoundingClientRect(); lastW = r.width; lastH = r.height;
   await typeset(store.open ? { sec: store.sec | 0, b0: store.b0 | 0, open: false } : null);
   sizeWatch.observe(stage);

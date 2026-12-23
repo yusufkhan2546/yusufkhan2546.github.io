@@ -150,3 +150,30 @@ button{font:inherit;color:inherit}
 #zoom-in p{margin:12px 0 0;color:var(--mute);font:italic 15px/1.4 var(--serif);text-align:center}
 #b-zoom-x{position:absolute;top:10px;right:10px;background:var(--panel)}
 #measure{position:absolute;left:-200vw;top:0;width:var(--pw);height:var(--ph);visibility:hidden;contain:layout}
+
+/* Phone and compact landscape layouts */
+body{height:100dvh}
+#where,#stage{min-width:0;min-height:0}
+#bar,#foot,#toc{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+#bar,#toc{padding-top:max(4px,env(safe-area-inset-top))}
+#foot,#toc{padding-bottom:max(6px,env(safe-area-inset-bottom))}
+.flow{--lh:calc(var(--fs)*1.65);--cfs:calc(var(--fs)*.8);--ph:100vh}
+.flow #stage{display:block;overflow-y:auto;overscroll-behavior:contain;background:var(--paper);color:var(--ink)}
+.flow #stage article{box-sizing:border-box;width:100%;max-width:42rem;margin:auto;padding:26px clamp(18px,5vw,36px) 40px;overflow-wrap:anywhere;font:var(--fs)/var(--lh) var(--serif);outline:none}
+.flow h1{font:700 1.85em/1.18 var(--display);margin:.35em 0 .85em;color:#16302d}
+.flow article small{font:600 .8em var(--ui);color:var(--teal)}
+.flow .pc p{margin-bottom:1em}
+.flow .pc pre,.flow .tw{overflow-x:auto}
+.flow .pc table{min-width:24em;overflow-wrap:normal}
+.flow .pc .ln{white-space:pre}
+.flow .jump{display:block;width:100%;border:none;border-top:1px solid #cbc6bc;background:none;padding:16px 0;text-align:left;color:var(--teal);font:600 1em/1.45 var(--ui);cursor:pointer}
+.flow .jump:has(img){border:none;text-align:center;padding:0}
+.flow .jump img{display:block;max-width:90%;max-height:60dvh;margin:0 auto 18px;box-shadow:0 6px 14px #0003}
+.flow #b-full,.flow #b-sound,.flow #name span{display:none}
+.flow #bar,.flow #foot{gap:4px;padding-block:2px}
+.flow #bar{padding-top:max(2px,env(safe-area-inset-top))}
+.flow #foot{padding-bottom:max(2px,env(safe-area-inset-bottom))}
+.flow #where{grid-template-columns:minmax(0,1fr);gap:5px}
+.flow progress{width:100%;height:5px;accent-color:var(--coral)}
+.flow #zoom{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);padding:56px 10px}
+.flow #zoom-in{min-width:0;min-height:0;max-height:100%;box-sizing:border-box}
