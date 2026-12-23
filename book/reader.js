@@ -36,11 +36,11 @@ const secName = s => s.kind === 'chapter' ? 'Chapter ' + s.n : s.kind === 'appen
 /* ================= sizing ================= */
 function size() {
   const r = stage.getBoundingClientRect();
-  const aw = r.width - 44, ah = r.height - 56;
+  const aw = r.width - (compact.matches ? 16 : 44), ah = r.height - (compact.matches ? 18 : 56);
   spread = aw >= 760 && aw / ah > 1.12;
-  let w = Math.min(ah * 2 / 3, spread ? aw / 2 : aw);
+  let w = compact.matches && ah < 360 ? Math.min(aw / (spread ? 2 : 1), 460) : Math.min(ah * 2 / 3, spread ? aw / 2 : aw);
   pw = Math.max(240, Math.floor(w / STRIPS) * STRIPS);
-  ph = Math.round(pw * 1.5);
+  ph = Math.min(Math.round(pw * 1.5), Math.max(160, Math.floor(ah)));
   const fs = clamp(pw / 30, 13, 17.5) * SCALES[scaleIx];
   const mx = Math.round(pw * 0.088);
   const inner = pw - 2 * mx;
@@ -325,7 +325,7 @@ function run(target, ms, ease) {
 function finish(done) {
   const a = anim; if (!a) return;
   cancelAnimationFrame(a.raf); anim = null;
-  if (done) t = a.to;
+  if (done) { t = a.to; lastSwitch = null; }
   a.leaf.remove();
   renderStatic(); ui(); remember();
 }
@@ -383,7 +383,7 @@ addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
 book.addEventListener('dragstart', e => e.preventDefault());
 addEventListener('keydown', e => {
   if (scrollMode && e.key !== 'Escape') return;
-  if (e.target.closest && e.target.closest('input,#toc')) { if (e.key === 'Escape') closeToc(); return; }
+  if (e.target.closest && e.target.closest('input,#toc,#modes')) { if (e.key === 'Escape') closeToc(); return; }
   if (e.key === 'Escape') { closeToc(); closeZoom(); return; }
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key;
@@ -459,7 +459,7 @@ let rsTimer = 0, lastW = 0, lastH = 0;
 const sizeWatch = new ResizeObserver(() => {
   const r = stage.getBoundingClientRect();
   if (scrollMode) return;
-  if (compact.matches && ready) { scrollMode = true; sizeWatch.disconnect(); if (anim) finishNow(); const pos = where(); if (pos) store.mobile = {section:pos.sec, fraction:pos.b0 / Math.max(1,sections[pos.sec].blocks?.length || 1)}; startFlow(); return; }
+  if (!selectedMode && compact.matches && ready) return switchMode('scroll', false);
   if (!sections.length || (Math.abs(r.width - lastW) < 2 && Math.abs(r.height - lastH) < 2)) return;
   lastW = r.width; lastH = r.height;
   clearTimeout(rsTimer); rsTimer = setTimeout(() => typeset(ready ? where() : null), 220);
@@ -484,7 +484,11 @@ function paperSound() {                   // a short brushed-noise swish, only i
 
 /* ================= start ================= */
 // On small screens let the browser wrap and scroll one chapter at a time.
-function startFlow() {
+function startFlow(anchor) {
+  const controls = ['b-prev','b-next','b-smaller','b-larger','toc-list'].map($);
+  const handlers = controls.map(node => node.onclick);
+  root.classList.remove('just');
+  for (const prop of ['--lh','--cfs','--ph']) root.style.removeProperty(prop);
   root.classList.add('flow');
   const article = el('article', 'pc');
   article.tabIndex = -1;
@@ -559,7 +563,11 @@ function startFlow() {
           if (j>i) article.append(jumpButton(j,(item.n ? item.n + '. ' : '') + item.title));
         });
       } else {
-        for (const block of s.blocks) article.append(blockEl(block));
+        s.blocks.forEach((block, index) => {
+          const node = blockEl(block);
+          node.dataset.block = index;
+          article.append(node);
+        });
         if (sections[i+1]) article.append(jumpButton(i+1,'Next · '+sections[i+1].title+' →'));
       }
     }
@@ -591,13 +599,87 @@ function startFlow() {
   $('b-larger').onclick = () => resizeText(2);
   stage.addEventListener('scroll',update,{passive:true});
   addEventListener('pagehide',remember);
-  new ResizeObserver(update).observe(stage);
+  const observer = new ResizeObserver(update);
+  observer.observe(stage);
   const saved = store.mobile;
-  show(saved && sections[saved.section] ? saved.section : 0, saved?.fraction || 0);
+  show(anchor ? anchor.sec : (saved && sections[saved.section] ? saved.section : 0),
+       anchor ? 0 : saved?.fraction || 0);
+  if (anchor?.b0 > 0) {
+    const target = article.querySelector('[data-block="' + anchor.b0 + '"]');
+    if (target) stage.scrollTop += target.getBoundingClientRect().top - stage.getBoundingClientRect().top - 12;
+    update();
+  }
+  leaveFlow = () => {
+    const top = stage.getBoundingClientRect().top;
+    const block = Array.from(article.querySelectorAll('[data-block]')).find(n => n.getBoundingClientRect().bottom > top);
+    const position = current ? {sec:current, b0:Number(block?.dataset.block || 0), open:true} : null;
+    remember();
+    clearTimeout(timer);
+    observer.disconnect();
+    stage.removeEventListener('scroll',update);
+    removeEventListener('pagehide',remember);
+    controls.forEach((node,i) => { node.onclick = handlers[i]; node.disabled = false; });
+    previous.setAttribute('aria-label','Previous page');
+    following.setAttribute('aria-label','Next page');
+    progress.replaceWith(scrub);
+    stage.scrollTop = 0;
+    stage.replaceChildren(book,hint);
+    root.classList.remove('flow');
+    root.style.removeProperty('--fs');
+    return position;
+  };
 }
 
 const compact = matchMedia('(max-width: 820px), (max-height: 540px)');
-let scrollMode = compact.matches || new URLSearchParams(location.search).get('view') === 'scroll';
+const validMode = value => ['scroll','book'].includes(value) ? value : null;
+let selectedMode = validMode(new URLSearchParams(location.search).get('view')) || validMode(store.mode);
+let scrollMode = selectedMode ? selectedMode === 'scroll' : compact.matches;
+let leaveFlow, switching = false, lastSwitch;
+function modeUI(busy) {
+  for (const mode of ['book','scroll']) {
+    const button = $('mode-' + mode);
+    button.disabled = busy;
+    button.setAttribute('aria-pressed', String((mode === 'scroll') === scrollMode));
+    button.onclick = () => switchMode(mode);
+  }
+}
+async function switchMode(mode, explicit=true) {
+  if (switching) return;
+  if (explicit) {
+    store.mode = selectedMode = mode;
+    save();
+    const url = new URL(location.href);
+    url.searchParams.set('view',mode);
+    history.replaceState(null,'',url);
+  }
+  if ((mode === 'scroll') === scrollMode) return;
+  switching = true;
+  closeToc();
+  closeZoom();
+  clearTimeout(rsTimer);
+  sizeWatch.disconnect();
+  finishNow();
+  const anchor = scrollMode ? leaveFlow() : (lastSwitch?.turn === t ? lastSwitch.anchor : where());
+  scrollMode = mode === 'scroll';
+  modeUI(true);
+  if (scrollMode) {
+    ++setting;
+    startFlow(anchor || {sec:0,b0:0});
+  } else {
+    ready = false;
+    size();
+    renderCoverOnly();
+    await typeset(anchor);
+    lastSwitch = {turn:t, anchor};
+    if (anchor) remember();
+    const rect = stage.getBoundingClientRect();
+    lastW = rect.width; lastH = rect.height;
+    sizeWatch.observe(stage);
+  }
+  switching = false;
+  modeUI(false);
+}
+modeUI(true);
 async function load() {
   if (!scrollMode) { size(); renderCoverOnly(); }
   try {
@@ -607,9 +689,10 @@ async function load() {
     for (;;) { const { done, value } = await reader.read(); if (done) break; chunks.push(value); got += value.length; hint.textContent = `Loading the manuscript… ${Math.round(got / 1024)} KB`; }
     sections = JSON.parse(await new Blob(chunks).text());
   } catch (e) { hint.textContent = 'The manuscript could not be loaded. Reload the page to try again.'; return; }
-  if (scrollMode) { await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 900))]); return startFlow(); }
+  if (scrollMode) { await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 900))]); startFlow(); modeUI(false); return; }
   const r = stage.getBoundingClientRect(); lastW = r.width; lastH = r.height;
-  await typeset(store.open ? { sec: store.sec | 0, b0: store.b0 | 0, open: false } : null);
+  await typeset(store.open ? { sec: store.sec | 0, b0: store.b0 | 0, open: selectedMode === "book" } : null);
+  modeUI(false);
   sizeWatch.observe(stage);
 }
 function renderCoverOnly() {              // something to look at while the text loads

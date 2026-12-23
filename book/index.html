@@ -7,7 +7,7 @@
 <meta name="claude:search" content="An e-book reader for the working manuscript of Salesforce Beyond Code, a technical book for Salesforce developers moving into technical lead roles. The reader opens the cover and turns paper pages with a curling page-flip animation; you click, drag, or use the arrow keys, and jump by chapter from a contents drawer. Dark stage with a sunrise glow, cream pages, 29 chapters plus an interview practice workbench. Also called a flipbook or online book.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Outfit:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="reader.css?v=mobile1">
+<link rel="stylesheet" href="reader.css?v=modes2">
 </head>
 <body>
 
@@ -16,6 +16,10 @@
     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg><span>Contents</span>
   </button>
   <p id="name">Salesforce Beyond Code <span>From developer to technical lead</span></p>
+  <div id="modes" role="group" aria-label="Reading mode">
+    <button id="mode-book" disabled>Book</button>
+    <button id="mode-scroll" disabled>Scroll</button>
+  </div>
   <div id="tools">
     <button id="b-smaller" class="tb sq" aria-label="Smaller text">A<small>−</small></button>
     <button id="b-larger" class="tb sq" aria-label="Larger text">A<small>+</small></button>
@@ -56,6 +60,6 @@
 
 <div id="measure" aria-hidden="true"></div>
 
-<script src="reader.js?v=mobile1"></script>
+<script src="reader.js?v=modes2"></script>
 </body>
 </html>
