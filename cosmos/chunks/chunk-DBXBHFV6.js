@@ -1,0 +1,1 @@
+import{S as t,oa as c}from"./chunk-JOZ6LZBB.js";import{a as d}from"./chunk-MVEBZ5U4.js";function u(){return typeof window>"u"?n:(i("addEventListener"),()=>{i("removeEventListener"),n()})}var s,a,n,o,i,f=d(()=>{c();a=e=>{s=t(e)?e:void 0},n=()=>{s=void 0},o={pointerdown:a,pointerup:n,pointercancel:n},i=e=>{for(let r in o)window[e](r,o[r],!0)}});export{s as a,u as b,f as c};

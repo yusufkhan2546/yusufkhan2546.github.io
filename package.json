@@ -1,24 +1,58 @@
 {
-  "name": "portfolio",
+  "name": "portfolio-website",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test assistant/*.test.mjs",
+    "build:css": "npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch",
+    "build:concepts": "esbuild concepts/entry.jsx --jsx=automatic --bundle --minify --outfile=concepts/site.js",
+    "build:space": "esbuild cosmos/space.jsx --bundle --format=esm --splitting --minify --outdir=cosmos --entry-names=site --chunk-names=chunks/[name]-[hash] --asset-names=fonts/[name] --loader:.woff2=file --loader:.woff=file --loader:.webp=file --jsx=automatic",
+    "build:trail": "esbuild trail/main.jsx --bundle --jsx=automatic --minify --outfile=trail/site.js",
+    "build:beyond": "esbuild beyond/main.jsx --bundle --jsx=automatic --minify --outfile=beyond/app.js",
+    "build:connect": "esbuild beyond/connect-page.jsx --bundle --jsx=automatic --minify --outfile=beyond/connect-app.js",
+    "start": "node assistant/server.mjs",
+    "sf:connect": "node assistant/sf-connect.mjs",
+    "google:connect": "node assistant/connect.mjs",
+    "requests": "node assistant/inbox.mjs",
+    "model:install": "node assistant/model.mjs"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yusufkhan2546/yusufkhan2546.github.io.git"
+    "url": "git+https://github.com/yusufkhan2546/portfolio-website.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
+  "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/yusufkhan2546/yusufkhan2546.github.io/issues"
+    "url": "https://github.com/yusufkhan2546/portfolio-website/issues"
   },
-  "homepage": "https://github.com/yusufkhan2546/yusufkhan2546.github.io#readme",
+  "homepage": "https://github.com/yusufkhan2546/portfolio-website#readme",
   "devDependencies": {
-    "esbuild": "^0.28.0",
-    "libsodium-wrappers": "^0.8.4"
+    "@tailwindcss/cli": "^4.1.18",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.1.18"
+  },
+  "dependencies": {
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/orbitron": "^5.3.1",
+    "@fontsource/space-mono": "^5.3.1",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.96.0",
+    "luxon": "^3.7.2",
+    "motion": "^15.0.3",
+    "node-llama-cpp": "^3.22.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0",
+    "zod": "^4.6.7"
+  },
+  "overrides": {
+    "cmake-js": {
+      "tar": "^8.2.0"
+    }
   }
 }
