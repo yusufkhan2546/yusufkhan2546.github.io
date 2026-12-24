@@ -527,6 +527,10 @@ function ConnectApp() {
             </span>
             <ArrowUpRight />
           </a>
+          <a href="/privacy" className="link-tile">
+            <span>Privacy Policy</span>
+            <ArrowUpRight />
+          </a>
         </div>
 
         <div className="qr-section">

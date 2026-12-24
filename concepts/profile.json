@@ -5,6 +5,8 @@
     "credentials": 12,
     "points": "294K",
     "superbadges": 14,
+    "badges": 506,
+    "trails": 60,
     "rank": "Ranger",
     "syncNote": "Profile snapshot synced manually. Add automated Trailhead feed URL when available."
   },
@@ -97,5 +99,30 @@
       "detail": "29-chapter interactive digital book covering architecture, integrations, AI agents, and technical leadership."
     }
   ],
-  "testimonials": []
+  "testimonials": [
+    {
+      "quote": "Over the time we've worked together, Yusuf has consistently demonstrated a deep understanding of Salesforce and a remarkable ability to turn complex requirements into efficient, scalable solutions. Yusuf excels in coding, technical design, and translating business needs into practical Salesforce applications. His proactive approach to problem-solving, attention to detail, and ability to stay up-to-date with Salesforce's latest features make him an invaluable asset to any team.",
+      "author": "Suresh Kaliamoorthi",
+      "role": "Senior Salesforce Architect",
+      "initials": "SK"
+    },
+    {
+      "quote": "Having worked closely with Yusuf at Prodapt for more than a year, I have seen firsthand the exceptional qualities that make him a valuable asset to any team. Yusuf is a highly skilled professional with a deep knowledge of OmniStudio and Communications cloud. He consistently demonstrated excellent problem-solving abilities, technical expertise, initiative and strong work ethic in our time working together. He has always been a reliable and proactive member of the team.",
+      "author": "Milena Garro",
+      "role": "Salesforce & Vlocity Developer",
+      "initials": "MG"
+    },
+    {
+      "quote": "I had the pleasure of working with Yusuf on a crucial, highly complex project with a tight deadline. His exceptional organizational skills, quick problem-solving abilities, eagerness to embrace new technologies, and strong leadership qualities were truly impressive.",
+      "author": "Nikunj Vadi",
+      "role": "Salesforce Technical Lead/Architect",
+      "initials": "NV"
+    },
+    {
+      "quote": "Yusuf always wears a techy cap for solutioning problems. Very innovative in suggesting solutions. A good technical expert in the making. All the very best Yusuf for all your endeavours.",
+      "author": "Muthu Kumar Sundaram",
+      "role": "Solution Architect",
+      "initials": "MS"
+    }
+  ]
 }

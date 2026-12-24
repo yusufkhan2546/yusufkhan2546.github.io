@@ -18,7 +18,7 @@ import {
 } from "../concepts/data.json";
 import { useAssistant } from "./assistant";
 import { OrbitalMap } from "./cosmos";
-import { LivingProfile } from "./profile";
+import { LivingProfile, TestimonialsGrid } from "./profile";
 
 export function ExperienceSection() {
   return (
@@ -58,6 +58,11 @@ export function ExperienceSection() {
             )}
           </article>
         ))}
+      </div>
+      <div className="exp-testimonials">
+        <small>Kind Words</small>
+        <h2>Feedback from those I’ve built clouds with</h2>
+        <TestimonialsGrid />
       </div>
     </section>
   );

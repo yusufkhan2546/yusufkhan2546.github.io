@@ -298,6 +298,7 @@ function Home({ stop }) {
           </a>
         </div>
       </div>
+      <a className="home-privacy" href="/privacy">Privacy Policy</a>
     </div>
   );
 }
@@ -337,6 +338,7 @@ function Page({ id, sub, stop }) {
       <h1 tabIndex={-1}>{names[id]}</h1>
       <Body id={id} sub={sub} />
       <footer>
+        <a href="/privacy">Privacy Policy</a>
         <a href={"#" + (next === "home" ? prev : "home")}>
           <ArrowLeft />
           {names[next === "home" ? prev : "home"]}

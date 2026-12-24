@@ -246,6 +246,8 @@ export function appFor({
       res.sendFile(join(root, file + ".html")),
     );
   app.get("/connect", (req, res) => res.sendFile(join(root, "connect.html")));
+  app.get("/privacy", (req, res) => res.sendFile(join(root, "privacy.html")));
+  app.get("/data-deletion", (req, res) => res.sendFile(join(root, "data-deletion.html")));
   app.get("/healthz", (req, res) => {
     res.json({
       ok: true,

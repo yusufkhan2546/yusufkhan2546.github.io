@@ -93,6 +93,31 @@ function GithubPanel() {
   );
 }
 
+export function TestimonialsGrid() {
+  if (!profileData.testimonials.length) return null;
+  return (
+    <div className="testimonial-grid">
+      {profileData.testimonials.map((t) => (
+        <blockquote className="testimonial-card" key={t.author}>
+          <div className="t-stars" aria-label="5 star endorsement">
+            ★★★★★
+          </div>
+          <p className="t-quote">“{t.quote}”</p>
+          <div className="t-author">
+            <span className="t-avatar" aria-hidden="true">
+              {t.initials || t.author.slice(0, 2).toUpperCase()}
+            </span>
+            <div>
+              <strong>{t.author}</strong>
+              <small>{t.role}</small>
+            </div>
+          </div>
+        </blockquote>
+      ))}
+    </div>
+  );
+}
+
 export function LivingProfile() {
   const [tab, setTab] = useState("certs");
   const [year, setYear] = useState("All");
@@ -213,29 +238,16 @@ export function LivingProfile() {
 
       {tab === "testimonials" && (
         <div className="profile-panel rise">
-          {profileData.testimonials.length > 0 ? (
-            <div className="repo-grid">
-              {profileData.testimonials.map((t, i) => (
-                <blockquote className="repo-card" key={i}>
-                  <p>“{t.quote}”</p>
-                  <footer>
-                    <strong>{t.author}</strong> — {t.role}
-                  </footer>
-                </blockquote>
-              ))}
-            </div>
-          ) : (
-            <div className="info-card">
-              <h3>Verified Testimonials</h3>
+          <div className="lab-head">
+            <div>
+              <h3>Kind Words</h3>
               <p>
-                No endorsements are published yet. To keep this portfolio 100%
-                authentic, add verified quotes from colleagues, managers, or
-                clients inside <code>concepts/profile.json</code> under{" "}
-                <code>testimonials</code> and rebuild — they will appear here
-                automatically.
+                Feedback from Senior Architects, Technical Leads, and teammates
+                Yusuf has built Salesforce solutions with.
               </p>
             </div>
-          )}
+          </div>
+          <TestimonialsGrid />
         </div>
       )}
     </section>
