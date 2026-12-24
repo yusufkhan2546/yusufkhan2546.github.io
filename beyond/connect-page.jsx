@@ -521,6 +521,10 @@ function ConnectApp() {
             <span>Trailblazer</span>
             <ArrowUpRight />
           </a>
+          <a href={social[4][1]} target="_blank" rel="noreferrer" className="link-tile">
+            <span>Instagram</span>
+            <ArrowUpRight />
+          </a>
           <a href={`mailto:${EMAIL}`} className="link-tile">
             <span>
               <Mail /> Email

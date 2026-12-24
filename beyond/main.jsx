@@ -23,8 +23,10 @@ import { Projects } from "./projects";
 import { Lab } from "./lab";
 import { Recruiter } from "./recruiter";
 import { Connect } from "./connect";
+import { Social } from "./social";
 import {
   ExperienceSection,
+  TestimonialsSection,
   SkillsSection,
   CredentialsSection,
   ServicesSection,
@@ -35,6 +37,8 @@ const names = {
   home: "Home",
   projects: "Projects",
   experience: "Experience",
+  testimonials: "Testimonials",
+  social: "Social",
   skills: "Skills",
   credentials: "Credentials",
   services: "Services",
@@ -49,6 +53,8 @@ const navIds = ids.filter((k) => k !== "home" && k !== "universe");
 const alias = {
   certifications: "credentials",
   certs: "credentials",
+  recommendations: "testimonials",
+  posts: "social",
   gigs: "services",
   demos: "lab",
   playground: "lab",
@@ -84,6 +90,8 @@ function resolve(q) {
       "experience",
       /experience|career|employ|job|history|worked|company|companies|background/,
     ],
+    ["testimonials", /testimonial|recommendation|endorsement|kind words|feedback/],
+    ["social", /instagram|social posts|latest posts|my posts/],
     ["skills", /skill|stack|techno|tools|expertise|languages/],
     ["credentials", /cert|credential|badge|trailhead|trailblazer/],
     ["book", /book|read|author|beyond code/],
@@ -281,6 +289,12 @@ function Home({ stop }) {
       <div className="prompt">
         <Ask />
         <div className="shortcuts">
+          <a href="#testimonials">
+            Testimonials <ArrowUpRight />
+          </a>
+          <a href="#social">
+            Social <ArrowUpRight />
+          </a>
           <a href="#universe" className="galaxy-shortcut">
             3D Galaxy <ArrowUpRight />
           </a>
@@ -309,6 +323,10 @@ function Body({ id, sub }) {
       return <Projects subroute={sub} />;
     case "experience":
       return <ExperienceSection />;
+    case "testimonials":
+      return <TestimonialsSection />;
+    case "social":
+      return <Social />;
     case "skills":
       return <SkillsSection />;
     case "credentials":

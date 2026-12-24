@@ -99,9 +99,7 @@ export function TestimonialsGrid() {
     <div className="testimonial-grid">
       {profileData.testimonials.map((t) => (
         <blockquote className="testimonial-card" key={t.author}>
-          <div className="t-stars" aria-label="5 star endorsement">
-            ★★★★★
-          </div>
+          <span className="t-stars" aria-hidden="true">✦</span>
           <p className="t-quote">“{t.quote}”</p>
           <div className="t-author">
             <span className="t-avatar" aria-hidden="true">

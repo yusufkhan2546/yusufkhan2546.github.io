@@ -616,6 +616,21 @@ input[type="range"] {
   animation: none !important;
   transition: none !important;
 }
+@media (max-width: 1380px) and (min-width: 1051px) {
+  nav { display: none; }
+  nav.open {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    position: absolute;
+    top: 100%;
+    width: 100%;
+    padding: 30px 10px;
+    border: 1px solid var(--edge);
+    border-radius: 22px;
+    background: #0e0f16;
+  }
+  .hamb { display: flex; }
+}
 @media (max-width: 1050px) {
   nav {
     display: none;
@@ -908,6 +923,7 @@ canvas {
 }
 .prompt .shortcuts {
   margin-top: 8px;
+  flex-wrap: wrap;
 }
 .chat {
   width: min(510px, 94vw);

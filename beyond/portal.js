@@ -39,6 +39,22 @@ export const portalThemes = {
     ringOdd: "#7d92ff",
     ringEven: "#6b47ff",
   },
+  testimonials: {
+    sparks: ["#ff8fd1", "#c77dff", "#fff0fb", "#ed86fb", "#7d92ff", "#ffd6f2", "#ab7dff", "#f9a6d7"],
+    glowInner: "rgba(237,134,251,.52)",
+    glowOuter: "rgba(125,146,255,.2)",
+    ringCore: "#fff0fb",
+    ringOdd: "#ff8fd1",
+    ringEven: "#7d92ff",
+  },
+  social: {
+    sparks: ["#ff8fd1", "#f46dbc", "#fff0fb", "#ffd866", "#b452ff", "#ffd1ec", "#e854c2", "#c77dff"],
+    glowInner: "rgba(244,105,188,.5)",
+    glowOuter: "rgba(155,69,255,.2)",
+    ringCore: "#ffeaf6",
+    ringOdd: "#f46dbc",
+    ringEven: "#a94eff",
+  },
   skills: {
     sparks: ["#3ef0b4", "#00d4ff", "#e6fff7", "#67f7d3", "#1aa6e8", "#c8fff0", "#45e6a4", "#7ee3ff"],
     glowInner: "rgba(52,235,180,.5)",

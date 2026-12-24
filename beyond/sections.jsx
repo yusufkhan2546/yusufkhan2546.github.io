@@ -68,6 +68,20 @@ export function ExperienceSection() {
   );
 }
 
+export function TestimonialsSection() {
+  return (
+    <section className="addon-section testimonials-page">
+      <p className="section-intro">
+        Recommendations from people I’ve worked alongside on Salesforce projects.
+      </p>
+      <TestimonialsGrid />
+      <a className="testimonials-more" href="https://www.linkedin.com/in/yusufkhan2546" target="_blank" rel="noopener noreferrer">
+        See my LinkedIn profile <ArrowUpRight aria-hidden="true" />
+      </a>
+    </section>
+  );
+}
+
 export function SkillsSection() {
   const [group, setGroup] = useState("All");
   const groups =

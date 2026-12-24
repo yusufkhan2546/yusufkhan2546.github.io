@@ -2337,7 +2337,6 @@ html:not(.still) [data-reveal].revealed {
   }
 }
 
-.home-privacy { position: absolute; right: 24px; bottom: 12px; z-index: 3; color: #ccc6d8; font-size: 12px; }
 /* ---------------- Testimonials / Kind Words ---------------- */
 .testimonial-grid {
   display: grid;
@@ -2410,6 +2409,37 @@ html:not(.still) [data-reveal].revealed {
 .exp-testimonials h2 {
   margin: 0 0 6px !important;
 }
+.testimonials-page .testimonial-card {
+  min-height: 270px;
+}
+.testimonials-more {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ivory);
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 4px;
+}
+.testimonials-more svg { width: 17px; height: 17px; }
+.social-feed-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; }
+.social-feed-head h2 { margin: 8px 0 4px; }
+.social-feed-head small { color: #a9acc1; }
+.social-feed-kicker { display: inline-flex; align-items: center; gap: 8px; color: #ff98d3; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+.social-feed-kicker svg, .social-linkedin svg, .social-feed-empty svg { width: 18px; height: 18px; }
+.social-post-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.social-post { position: relative; overflow: hidden; display: block; aspect-ratio: 1; border-radius: 22px; border: 1px solid var(--edge); background: #141522; color: var(--ivory); }
+.social-post img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.social-post:hover img { transform: scale(1.05); }
+.social-post span { position: absolute; inset: auto 0 0; padding: 50px 20px 20px; background: linear-gradient(transparent, #06070eea); font-size: 14px; line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.social-post > svg { position: absolute; top: 16px; right: 16px; width: 18px; height: 18px; filter: drop-shadow(0 2px 5px #000); }
+.social-feed-empty { padding: 36px; border: 1px solid var(--edge); border-radius: 22px; background: #111424; }
+.social-feed-empty p { margin: 0 0 14px; color: #c9cad8; }
+.social-feed-empty a, .social-linkedin { display: inline-flex; align-items: center; gap: 9px; color: var(--ivory); }
+.social-linkedin { align-self: flex-start; border-bottom: 1px solid currentColor; padding-bottom: 5px; }
+.home-privacy { position: absolute; right: 24px; bottom: 12px; z-index: 3; color: #ccc6d8; font-size: 12px; }
+@media (max-width: 900px) { .social-post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .social-post-grid { grid-template-columns: 1fr; } .social-feed-head { align-items: flex-start; } }
 @media (max-width: 900px) {
   .testimonial-grid {
     grid-template-columns: 1fr;

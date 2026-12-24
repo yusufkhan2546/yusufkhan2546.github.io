@@ -157,6 +157,55 @@ export function appFor({
       res.json({ live: false, repos: [], profile: null });
     }
   });
+  let instagramCache = { at: 0, data: null };
+  app.get("/api/instagram", async (req, res) => {
+    const token = process.env.INSTAGRAM_ACCESS_TOKEN;
+    if (!token) return res.json({ live: false, posts: [], status: "not_configured" });
+    if (instagramCache.data && Date.now() - instagramCache.at < 900000)
+      return res.json(instagramCache.data);
+    try {
+      const headers = { Authorization: `Bearer ${token}` };
+      const accounts = await fetch(
+        "https://graph.facebook.com/v27.0/me/assigned_instagram_accounts?fields=id,username",
+        { headers, signal: AbortSignal.timeout(7000) },
+      );
+      if (!accounts.ok) throw Error("account_access");
+      const accountList = await accounts.json();
+      const account = accountList.data?.find(
+        (item) => item.username?.toLowerCase() === "yusufkhan_patanmayana",
+      );
+      if (!account?.id) throw Error("account_not_assigned");
+      const url = new URL(`https://graph.facebook.com/v27.0/${encodeURIComponent(account.id)}/media`);
+      url.searchParams.set("fields", "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp");
+      url.searchParams.set("limit", "9");
+      const response = await fetch(url, {
+        headers,
+        signal: AbortSignal.timeout(7000),
+      });
+      if (!response.ok) throw Error("media_access");
+      const result = await response.json();
+      const posts = Array.isArray(result.data)
+        ? result.data
+            .filter((item) => /^https:\/\/(www\.)?instagram\.com\//.test(item.permalink || ""))
+            .map((item) => ({
+              id: String(item.id),
+              caption: String(item.caption || "").slice(0, 300),
+              image: item.media_type === "VIDEO" ? item.thumbnail_url : item.media_url,
+              permalink: item.permalink,
+              timestamp: item.timestamp,
+            }))
+            .filter((item) => /^https:\/\//.test(item.image || ""))
+        : [];
+      const payload = { live: true, posts, updatedAt: new Date().toISOString() };
+      instagramCache = { at: Date.now(), data: payload };
+      res.json(payload);
+    } catch (error) {
+      const status = ["account_access", "account_not_assigned", "media_access"].includes(error.message)
+        ? error.message
+        : "temporarily_unavailable";
+      res.json({ live: false, posts: [], status, updatedAt: instagramCache.data?.updatedAt || null });
+    }
+  });
   app.post(
     "/api/leads",
     rateLimit({ windowMs: 900000, limit: 10 }),
