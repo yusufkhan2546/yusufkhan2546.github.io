@@ -45,7 +45,8 @@ export async function submit(db, api, request) {
       await api.book(request);
       final = "confirmed";
     }
-  } catch {
+  } catch (err) {
+    console.error("Salesforce request error:", err?.message || err);
     /* A timeout can occur after creation in Salesforce. Keep for reconciliation. */
   }
   db.prepare("UPDATE requests SET status=? WHERE id=?").run(final, id);
@@ -60,7 +61,8 @@ export async function saveLead(db, lead, api = null) {
     try {
       await api.lead(lead);
       status = "synced";
-    } catch {
+    } catch (err) {
+      console.error("Salesforce lead error:", err?.message || err);
       status = "review";
     }
   }

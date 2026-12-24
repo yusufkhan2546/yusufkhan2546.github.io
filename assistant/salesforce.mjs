@@ -127,7 +127,18 @@ export function salesforce(config) {
       signal: AbortSignal.timeout(15000),
     });
     if (!res.ok) {
-      throw new Error(`Salesforce request failed (${res.status})`);
+      let detail = "";
+      try {
+        const errBody = await res.json();
+        detail = Array.isArray(errBody)
+          ? errBody[0]?.message || errBody[0]?.errorCode || ""
+          : errBody?.message || "";
+      } catch {
+        /* ignore non-JSON body */
+      }
+      throw new Error(
+        `Salesforce request failed (${res.status})${detail ? ": " + detail : ""}`,
+      );
     }
     return res.status === 204 ? null : res.json();
   }
@@ -218,7 +229,7 @@ export function salesforce(config) {
         EndDateTime: end,
         DurationInMinutes: 30,
         ShowAs: "Busy",
-        IsPrivate: true,
+        IsPrivate: !whoId,
         Description: description,
         ...(whoId ? { WhoId: whoId } : {}),
       });
