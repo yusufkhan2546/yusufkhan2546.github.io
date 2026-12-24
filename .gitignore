@@ -10,5 +10,6 @@ node_modules
 *sf-client*.json
 salesforce.json
 google.json
+gemini.json
 *.gguf
 *.sqlite*

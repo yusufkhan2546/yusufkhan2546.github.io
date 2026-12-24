@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: yusuf-portfolio
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build:beyond && npm run build:connect
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: HOST
+        value: "0.0.0.0"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: PORTFOLIO_DATA
+        value: /tmp/yk-data
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: SF_INSTANCE_URL
+        sync: false
+      - key: SF_CLIENT_ID
+        sync: false
+      - key: SF_CLIENT_SECRET
+        sync: false
+      - key: SF_API_VERSION
+        value: v62.0

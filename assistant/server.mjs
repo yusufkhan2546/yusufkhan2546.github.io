@@ -246,6 +246,13 @@ export function appFor({
       res.sendFile(join(root, file + ".html")),
     );
   app.get("/connect", (req, res) => res.sendFile(join(root, "connect.html")));
+  app.get("/healthz", (req, res) => {
+    res.json({
+      ok: true,
+      integration: "salesforce",
+      salesforceConnected: !!provider(),
+    });
+  });
   app.get("/", (req, res) => res.sendFile(join(root, "index.html")));
   return app;
 }
@@ -256,6 +263,12 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     console.log("Portfolio listening on port " + port),
   );
   load()
-    .then(() => console.log("Assistant model ready"))
+    .then((mode) =>
+      console.log(
+        mode === "gemini"
+          ? "Assistant ready (Gemini API)"
+          : "Assistant model ready (local Qwen3)",
+      ),
+    )
     .catch((e) => console.error(e.message));
 }

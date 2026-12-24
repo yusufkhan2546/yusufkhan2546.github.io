@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "scripts": {
     "test": "node --test assistant/*.test.mjs",
     "build:css": "npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch",

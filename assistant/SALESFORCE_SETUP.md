@@ -53,6 +53,22 @@ Set these secrets on your Node host (never commit them to Git):
 - `HOST=0.0.0.0` — required on cloud/container hosts
 - `TRUST_PROXY=1` — set when running behind HTTPS reverse proxies so rate limiting uses real visitor IPs
 
+## Optional: Gemini API for AI Assistant
+
+Instead of loading the 1.83 GB local `Qwen3-1.7B` model, set a server-side Gemini API key (never put it in frontend files or GitHub Pages):
+
+- Env var (recommended on hosting): `GEMINI_API_KEY` (and optional `GEMINI_MODEL`, default `gemini-3.5-flash-lite`)
+- Or local private file `~/.yusuf-portfolio/gemini.json` (`0600` permissions):
+
+```json
+{
+  "api_key": "YOUR_GEMINI_API_KEY",
+  "model": "gemini-3.5-flash-lite"
+}
+```
+
+When configured, the server automatically skips downloading/loading the local Qwen3 model and uses Gemini with the exact same structured JSON schema and scope guardrails.
+
 ## Review saved local records
 
 ```sh
