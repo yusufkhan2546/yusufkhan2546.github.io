@@ -1,0 +1,101 @@
+{
+  "lastUpdated": "2026-12-24",
+  "trailhead": {
+    "url": "https://www.salesforce.com/trailblazer/yusufkhan2546",
+    "credentials": 12,
+    "points": "294K",
+    "superbadges": 14,
+    "rank": "Ranger",
+    "syncNote": "Profile snapshot synced manually. Add automated Trailhead feed URL when available."
+  },
+  "github": {
+    "username": "yusufkhan2546",
+    "url": "https://github.com/yusufkhan2546",
+    "featuredFallback": [
+      {
+        "name": "portfolio-website",
+        "description": "Beyond Code — Interactive Salesforce Developer portfolio with AI assistant, 3D Galaxy, Lab simulators, and Recruiter Mode.",
+        "language": "JavaScript",
+        "html_url": "https://github.com/yusufkhan2546/portfolio-website",
+        "topics": ["salesforce", "react", "portfolio"]
+      }
+    ]
+  },
+  "knowledgeArticles": [
+    {
+      "id": "governor-limits",
+      "category": "Apex Performance",
+      "title": "Living Within Governor Limits",
+      "summary": "Why moving SOQL/DML out of loops with Map/Set bulkification prevents System.LimitException at 200-record chunks.",
+      "link": "#lab/governor",
+      "cta": "Open Apex Simulator"
+    },
+    {
+      "id": "async-apex",
+      "category": "Architecture",
+      "title": "Queueable, Batch and Scheduled Work",
+      "summary": "Choosing the right asynchronous Salesforce pattern for callouts, chaining, and high-volume record processing.",
+      "link": "book/",
+      "cta": "Read in Book"
+    },
+    {
+      "id": "trigger-recursion",
+      "category": "Apex Patterns",
+      "title": "The Trigger That Would Not Stop",
+      "summary": "Designing idempotent, static-set guarded trigger frameworks that stay predictable under workflow and flow updates.",
+      "link": "book/",
+      "cta": "Read in Book"
+    },
+    {
+      "id": "resilient-apis",
+      "category": "Integrations",
+      "title": "The Partner Is Down: Designing Resilient Integrations",
+      "summary": "Combining circuit breakers, exponential backoff, replay IDs, and OAuth 2.0 JWT Named Credentials in enterprise orgs.",
+      "link": "#lab/integration",
+      "cta": "Open Integration Lab"
+    },
+    {
+      "id": "lwc-comms",
+      "category": "LWC",
+      "title": "When Components Need to Talk",
+      "summary": "Selecting custom events, pub/sub, or Lightning Message Service across complex Experience Cloud portals.",
+      "link": "#lab/lwc",
+      "cta": "Open LWC Gallery"
+    },
+    {
+      "id": "agentforce-trust",
+      "category": "AI & Agentforce",
+      "title": "From Copilots to Agents: Trust, but Verify",
+      "summary": "Grounding Agentforce topics with Flow/Apex actions and Einstein Trust Layer guardrails before taking automated actions.",
+      "link": "#lab/agentforce",
+      "cta": "Open Agentforce Demo"
+    }
+  ],
+  "announcements": [
+    {
+      "date": "2025",
+      "tag": "Certification",
+      "title": "Earned Salesforce Certified Agentforce Specialist",
+      "detail": "Validated expertise in Copilot topics, Prompt Builder, and grounded autonomous agent actions."
+    },
+    {
+      "date": "2025",
+      "tag": "Certification",
+      "title": "Earned Data Cloud Consultant & Lifecycle & Deployment Architect",
+      "detail": "Expanded architecture credentials across Customer 360 identity resolution and CI/CD release governance."
+    },
+    {
+      "date": "2024",
+      "tag": "Career",
+      "title": "Joined K Square Group as Salesforce Developer & Technical SME",
+      "detail": "Leading delivery of three financial services implementations with 100% adoption and 90% CSAT."
+    },
+    {
+      "date": "Published",
+      "tag": "Book",
+      "title": "Published Salesforce Beyond Code: From Developer to Technical Lead",
+      "detail": "29-chapter interactive digital book covering architecture, integrations, AI agents, and technical leadership."
+    }
+  ],
+  "testimonials": []
+}

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Yusuf Khan · Design gallery</title>
+  <style>
+    @font-face {
+      font-family: DM;
+      src: url(design/dm-sans.woff2);
+    }
+    body {
+      font:
+        16px DM,
+        sans-serif;
+      width: min(92%, 1240px);
+      margin: 6vh auto;
+      color: #22203d;
+      background: #f5f4fc;
+    }
+    h1 {
+      font-size: clamp(36px, 5vw, 74px);
+      letter-spacing: -0.06em;
+      margin: 10px 0;
+    }
+    strong {
+      color: #6943dc;
+      letter-spacing: 0.14em;
+      font-size: 13px;
+    }
+    main {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+      gap: 26px;
+      margin: 36px auto;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+      background: white;
+      padding: 12px;
+      border-radius: 26px;
+      box-shadow: 0 12px 28px #2b164410;
+      transition: 0.25s;
+    }
+    a:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px #2b164426;
+    }
+    img {
+      width: 100%;
+      border-radius: 17px;
+      aspect-ratio: 1.6;
+    }
+    h2,
+    p {
+      margin: 10px;
+    }
+    p {
+      color: #58566a;
+    }
+    #choices {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    #choices h2 {
+      font-size: 21px;
+    }
+    #switch {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+    button {
+      cursor: pointer;
+      padding: 12px 18px;
+      border-radius: 30px;
+      background: white;
+      border: none;
+      box-shadow:
+        inset 1px -3px 5px #39108714,
+        0 5px 12px #33136614;
+      font: 700 15px DM;
+      color: inherit;
+    }
+    button[aria-pressed="true"] {
+      background: #653ada;
+      color: white;
+    }
+    #journeys {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    #journeys a:first-child {
+      grid-column: 1/-1;
+    }
+    #journeys a:first-child img {
+      max-height: 78vh;
+      object-fit: contain;
+      background: #03080e;
+    }
+    @media (max-width: 700px) {
+      #journeys {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 940px) {
+      #choices {
+        grid-template-columns: 1fr;
+      }
+    }</style
+  ><strong>YUSUF KHAN / PORTFOLIO</strong>
+  <h1>Beyond Code</h1>
+<main><a href="index.html"><img style="max-height:72vh;object-fit:contain;background:#050609" src="design/previews/beyond.webp" alt="Yusuf Khan’s book-inspired portal homepage"/><h2>Enter the portfolio ↗</h2><p>Choose Projects or type “Show me your projects” to open the portal.</p></a></main>
+<h2>Meet Pico</h2>
+  Follow a 3D robot through Yusuf’s portfolio. Choose a journey below.
+  <main id="journeys">
+    <a href="trail.html?route=earth"
+      ><img
+        src="design/previews/earth.webp"
+        alt="Pico waving above Earth at night"
+      />
+      <h2>Departure ↗</h2>
+      <p>Lift off above Earth and follow Pico from project to project.</p></a
+    >
+    <a href="trail.html?route=mars"
+      ><img src="design/previews/mars.webp" alt="Pico in a Martian canyon" />
+      <h2>Red Horizon ↗</h2>
+      <p>Visit seven stops along a Martian trail.</p></a
+    >
+    <a href="trail.html?route=lab"
+      ><img src="design/previews/lab.webp" alt="Pico in a white studio" />
+      <h2>Pico Studio ↗</h2>
+      <p>Scroll at your own pace as Pico points out each chapter.</p></a
+    >
+  </main>
+  <h2>Interstellar collection</h2>
+  <main id="spaceGallery"></main>
+  <h2>Interactive layouts</h2>
+  <div id="switch" aria-label="Compare sections"></div>
+  <main id="choices"></main>
+  <h2>Original themes</h2>
+  <main id="originals"></main>
+  <script src="design/themes.js"></script>
+</html>

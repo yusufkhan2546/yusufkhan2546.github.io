@@ -1,0 +1,333 @@
+{
+  "badges": [
+    [
+      "src/images/2025-03_Platform-Admin_500x490.png",
+      "Administrator",
+      "2022"
+    ],
+    [
+      "src/images/2025-04_Badge_SF-Certified_Plat-Dev_500x490px.png",
+      "Platform Developer I",
+      "2022"
+    ],
+    [
+      "src/images/2021-03_Badge_SF-Certified_Platform-Developer-II_500x490px.png",
+      "Platform Developer II",
+      "2023"
+    ],
+    [
+      "src/images/2025-03_JavaScript-Dev_500x490.png",
+      "JavaScript Developer I",
+      "2023"
+    ],
+    [
+      "src/images/2021-03_Badge_SF-Certified_Service-Cloud-Consultant_500x490px.png",
+      "Service Cloud Consultant",
+      "2023"
+    ],
+    [
+      "src/images/2025-04_Badge_SF-Certified_Omnistudio-Dev_500x490px.png",
+      "OmniStudio Developer",
+      "2024"
+    ],
+    [
+      "src/images/2021-04_PLC-AP-Badge_Financial_Services_Cloud_500x490px.png",
+      "Financial Services Cloud",
+      "2024"
+    ],
+    [
+      "src/images/2025-02_Badge_SF-Certified_Agentforce-Specialist_Low-Res.png",
+      "Agentforce Specialist",
+      "2025"
+    ],
+    [
+      "src/images/2023-08_Badge_SF-Certified_Data-Cloud-Con_500x490px.png",
+      "Data Cloud Consultant",
+      "2025"
+    ],
+    [
+      "src/images/2023-07_Badge_SF-Certified_AI-Associate_500x490px.png",
+      "AI Associate",
+      "2024"
+    ],
+    [
+      "src/images/2025-04_Badge_SF-Certified_Plat-Dev-LC-Dep-Arch_500x490px.png",
+      "Lifecycle & Deployment Architect",
+      "2025"
+    ],
+    [
+      "src/images/2025-03_Badge_SF-Certified_Platform-Foundations_500x490px.png",
+      "Salesforce Associate",
+      "2022"
+    ]
+  ],
+  "services": [
+    [
+      "Third-Party Integrations",
+      "From $150 / day",
+      "Connect Salesforce with external ERPs, legacy systems, payment gateways, or custom APIs."
+    ],
+    [
+      "Admin & Low-Code Development",
+      "From $120 / day",
+      "Complex Salesforce Flows, dynamic layouts, roll-ups, permissions models, and declarative automation."
+    ],
+    [
+      "Apex & LWC Custom Development",
+      "From $130 / day",
+      "Custom Lightning Web Components, bulkified triggers, asynchronous handlers, and unit test generation."
+    ],
+    [
+      "Agentforce AI Development",
+      "From $170 / day",
+      "Custom Copilot Topics, Prompt Builder configurations, agent actions, and Einstein AI integration."
+    ],
+    [
+      "Vlocity / Industries Org Development",
+      "From $160 / day",
+      "Custom OmniScripts, FlexCards, Integration Procedures, and DataRaptor mappings."
+    ],
+    [
+      "Customer 360 Ecosystem Builds",
+      "From $140 / day",
+      "Data Cloud pipelines, identity resolution rules, and unified Experience Cloud community setups."
+    ],
+    [
+      "Data Migration & DevOps Deployments",
+      "From $140 / day",
+      "GitHub Actions CI/CD setup, Copado/Gearset release flows, and large-scale data imports."
+    ]
+  ],
+  "social": [
+    [
+      "yusufkhantrailblazer@gmail.com",
+      "mailto:yusufkhantrailblazer@gmail.com"
+    ],
+    [
+      "LinkedIn ↗",
+      "https://www.linkedin.com/in/yusufkhan2546"
+    ],
+    [
+      "GitHub ↗",
+      "https://github.com/yusufkhan2546"
+    ],
+    [
+      "Trailblazer ↗",
+      "https://www.salesforce.com/trailblazer/yusufkhan2546"
+    ]
+  ],
+  "projects": [
+    {
+      "id": "banking-portal",
+      "title": "Banking Public Portal",
+      "role": "Lead Developer & Integration Architect",
+      "client": "Tier-1 Global Financial Institution",
+      "stack": [
+        "Experience Cloud",
+        "LWC",
+        "OmniStudio",
+        "MuleSoft",
+        "FSC",
+        "OAuth 2.0"
+      ],
+      "duration": "10 months",
+      "team": "14",
+      "impact": [
+        {
+          "metric": "99.98%",
+          "label": "automated verification accuracy"
+        },
+        {
+          "metric": "14 min",
+          "label": "avg application to decision time"
+        },
+        {
+          "metric": "60%",
+          "label": "reduction in operational backlog"
+        }
+      ],
+      "challenge": "Applicants suffered from disconnected loan application pathways, requiring manual verification across legacy databases and third-party credit bureaus.",
+      "solution": "Designed a custom, high-security Experience Cloud public portal utilizing OmniStudio and custom LWCs. Integrated MuleSoft to run real-time 3rd-party background checks, building a 360-degree customer verification engine that securely aggregates applicant data."
+    },
+    {
+      "id": "loan-origination",
+      "title": "Loan Origination Systems",
+      "role": "Salesforce Technical Architect",
+      "client": "Enterprise Lending Group",
+      "stack": [
+        "Financial Services Cloud",
+        "OmniStudio",
+        "Apex Validation Engine",
+        "DocuSign",
+        "MuleSoft"
+      ],
+      "duration": "12 months",
+      "team": "18",
+      "impact": [
+        {
+          "metric": "78%",
+          "label": "faster time-to-decision & funding"
+        },
+        {
+          "metric": "0.05%",
+          "label": "minimized default loan risk"
+        },
+        {
+          "metric": "$4.2B+",
+          "label": "total loan volume processed safely"
+        }
+      ],
+      "challenge": "High default loan ratios and slow approvals due to fragmented validation scripts, insecure legacy handoffs, and labor-intensive manual audit steps.",
+      "solution": "Built a secure, enterprise-grade Loan Origination System on FSC. Implemented deep data validations, automated risk-profiling calculations, and multi-tier approval routing using Apex trigger frameworks. This optimized loan success ratios while keeping risk to an absolute minimum."
+    },
+    {
+      "id": "retail-store",
+      "title": "Retail Store Application",
+      "role": "Lead Developer & Solutions Designer",
+      "client": "Global Telecommunications Provider",
+      "stack": [
+        "Communications Cloud",
+        "Service Cloud",
+        "Data Cloud",
+        "OM Order Management",
+        "MuleSoft"
+      ],
+      "duration": "8 months",
+      "team": "10",
+      "impact": [
+        {
+          "metric": "3.2 sec",
+          "label": "instant carrier provisioning"
+        },
+        {
+          "metric": "94%",
+          "label": "first-contact resolution rate"
+        },
+        {
+          "metric": "2M+",
+          "label": "legacy records migrated to prod"
+        }
+      ],
+      "challenge": "Retail associates lacked a cohesive digital 360 customer view, creating long wait times when ordering mobile lines, activating service, or updating legacy carrier contracts.",
+      "solution": "Delivered a tablet-native Communications Cloud retail application. The app aggregates customer history via Data Cloud, orchestrates immediate SIM and network provisioning via Order Management, and manages updates to legacy carrier network systems in seconds."
+    }
+  ],
+  "experience": [
+    {
+      "period": "Sep 2024 — Present",
+      "role": "Salesforce Developer & Technical SME",
+      "company": "K Square Group",
+      "location": "Hyderabad, India",
+      "tag": "SME",
+      "bullets": [
+        "Led delivery of three Salesforce implementations for financial services institutions, driving 100% user adoption, 60% revenue growth, and 90% CSAT.",
+        "Architected and implemented custom workflows, flows, and enterprise integrations, ensuring secure data models, performance optimization, and platform scalability.",
+        "Partnered with stakeholders to define solution designs, contribute to architecture decisions, and lead Agile/Scrum ceremonies from discovery to deployment.",
+        "Guided junior developers through code reviews, best practices, and delivery standards to elevate overall team capability and solution quality."
+      ]
+    },
+    {
+      "period": "Oct 2021 — Sep 2024",
+      "role": "Software Engineer (Salesforce)",
+      "company": "Prodapt Solutions",
+      "location": "Hyderabad, India",
+      "tag": "Engineer",
+      "bullets": [
+        "Collaborated closely with business stakeholders and cross-functional teams to deliver tailored, scalable solution designs aligned to objectives.",
+        "Contributed to 60% of development, building complex workflows, Apex triggers, Visualforce, LWC, OmniStudio components, and Sales/Service Cloud features.",
+        "Authored technical documentation, championing best practices, data quality, and maintainable architecture for complex business logic.",
+        "Executed integrations, glass-box testing, and prepared detailed unit test cases to deliver projects smoothly following Agile/Scrum."
+      ]
+    }
+  ],
+  "techGroups": [
+    {
+      "group": "Core Platform",
+      "items": [
+        [
+          "Apex & Core Java",
+          96
+        ],
+        [
+          "LWC & Aura",
+          94
+        ],
+        [
+          "Salesforce Flows",
+          95
+        ],
+        [
+          "OmniStudio",
+          90
+        ],
+        [
+          "Visualforce & Flex",
+          78
+        ]
+      ]
+    },
+    {
+      "group": "Clouds & Architecture",
+      "items": [
+        [
+          "Financial Services Cloud (FSC)",
+          92
+        ],
+        [
+          "Sales & Service Cloud",
+          95
+        ],
+        [
+          "Experience Cloud",
+          88
+        ],
+        [
+          "Communications Cloud",
+          85
+        ],
+        [
+          "Scalable Solution Design",
+          90
+        ]
+      ]
+    },
+    {
+      "group": "Integrations & APIs",
+      "items": [
+        [
+          "REST / SOAP APIs",
+          94
+        ],
+        [
+          "Salesforce Integrations",
+          92
+        ],
+        [
+          "Platform Events & CDC",
+          88
+        ]
+      ]
+    },
+    {
+      "group": "DevOps & AI Tooling",
+      "items": [
+        [
+          "DevOps & Copado CI/CD",
+          86
+        ],
+        [
+          "Prompt Builder & AI Assist",
+          85
+        ],
+        [
+          "Salesforce DX & GitHub",
+          90
+        ],
+        [
+          "Vibe Coding",
+          95
+        ]
+      ]
+    }
+  ]
+}
